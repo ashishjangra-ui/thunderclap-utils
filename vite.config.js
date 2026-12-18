@@ -16,8 +16,8 @@ export default defineConfig({
       output: {
         format: 'es',
         entryFileNames: 'main.js',                 // stays fixed: Webflow points at this
-        chunkFileNames: '[name]-[hash].js',        // search-3fa9c1.js
-        assetFileNames: '[name]-[hash][extname]',  // only matters if you import CSS/images
+        chunkFileNames: '[name].js',                // popup.js: no hash, jsDelivr @main must find the same names after a rebuild
+        assetFileNames: '[name][extname]',  // only matters if you import CSS/images
       },
     },
   },
