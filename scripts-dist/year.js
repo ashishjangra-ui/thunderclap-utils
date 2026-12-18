@@ -1,1 +1,0 @@
-function e(){if(window.tcYearReady)return;window.tcYearReady=!0;let e=new Date().getFullYear();document.querySelectorAll(`[tc-year]`).forEach(t=>{let n=parseInt(t.getAttribute(`tc-year-start`)),r=t.getAttribute(`tc-year-separator`)??`–`;t.textContent=n&&n<e?`${n}${r}${e}`:String(e)})}export{e as initYear};
