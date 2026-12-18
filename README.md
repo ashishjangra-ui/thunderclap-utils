@@ -1,35 +1,32 @@
 # thunderclap-utils
 
-Attribute-based scripts for Webflow sites, by Thunderclap. Vite bundles them, and an Astro app on Webflow Cloud serves the bundle. The app has no pages.
+Attribute-based scripts for Webflow sites, by Thunderclap. Vite bundles them into one file, `scripts-dist/main.js`, which is committed to this repo and served from GitHub through jsDelivr.
+
+## Use it on a Webflow site
+
+Add before `</body>` in site settings:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/ashishjangra-ui/thunderclap-utils@main/scripts-dist/main.js"></script>
+```
+
+To pin a version, tag a release (for example `v1.0.0`) and use `@v1.0.0` instead of `@main`. jsDelivr caches `@main` for up to 12 hours; after a push, purge it at https://www.jsdelivr.com/tools/purge to update sooner.
 
 ## Scripts
 
-- `npm run dev` – Vite dev server at https://localhost:5173 (self-signed SSL, CORS on). Entry: `/scripts/main.js`. Demo page: https://localhost:5173/demo/
-- `npm run build:scripts` – bundle to `scripts-dist/main.js`
-- `npm run build` – bundle, then build the Astro app (this is what Webflow Cloud runs)
-- `npm run preview` – build, then run the worker locally with wrangler
-- `npm run deploy` – `webflow apps deploy` (not needed normally: Webflow Cloud deploys on every push to main)
+- `npm run dev` – Vite dev server at https://localhost:5173 (self-signed SSL, CORS on). Demo page: https://localhost:5173/demo/
+- `npm run build` – bundle to `scripts-dist/main.js`. Run it and commit the result before pushing.
 
 ## Structure
 
 - `scripts/main.js` – entry; runs every utility's `init` once the DOM is ready
 - `scripts/core/` – one module per utility (popup, accordion, marquee, counter, tabs, readtime, compare, copy, share, year)
+- `scripts-dist/` – built bundle (committed, served by jsDelivr)
 - `demo/` – demo page with markup for every utility
-- `src/pages/dist/[...file].ts` – serves `scripts-dist/*.js` at `<mount>/dist/*` (live: domain.com/scripts/dist/main.js) with CORS and cache headers
-- `src/pages/[...slug].ts` – every other URL, including the app root, redirects to the Webflow homepage `/` (noindex)
-
-The Astro `src/` folder is not the scripts source; the scripts live in `scripts/`.
-
-## Using it on a Webflow site
-
-Add before `</body>` in site settings:
-
-```html
-<script type="module" src="https://<domain>/scripts/dist/main.js"></script>
-```
 
 ## Adding a utility
 
 1. Create `scripts/core/<name>.js` exporting `init<Name>()`.
 2. Import it in `scripts/main.js` and call it from `init()`.
 3. Add its markup to `demo/index.html`.
+4. `npm run build`, commit, push.
