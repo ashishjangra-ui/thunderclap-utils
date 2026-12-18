@@ -1,0 +1,47 @@
+# Rebuilds scripts-dist/ whenever the source changes on main, and commits the result,
+# so nobody has to run `npm run build` before pushing. jsDelivr serves scripts-dist/main.js.
+# (A commit made with GITHUB_TOKEN does not start this workflow again.)
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'vite.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Commit scripts-dist if it changed
+        run: |
+          git add -A scripts-dist
+          if git diff --cached --quiet; then
+            echo "scripts-dist is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build scripts-dist [skip ci]"
+          git push
