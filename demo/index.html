@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thunderclap utils demo</title>
+  <meta name="description" content="Attribute-based scripts for Webflow sites, by Thunderclap." />
+  <meta property="og:title" content="Thunderclap utils demo" />
+  <link rel="canonical" href="https://thethunderclap.com/utils-demo" />
+  <link rel="stylesheet" href="/demo/style.css" />
+</head>
+
+<body>
+  <div class="main-wrapper">
+    <!-- POPUP -->
+    <section class="section_popup">
+      <div class="padding-global">
+        <div class="padding-section-large">
+          <div class="container-large">
+            <h2>Popup</h2>
+            <a href="/contact" tc-popup-trigger="contact">Open contact popup</a>
+
+            <div tc-popup="contact">
+              <div class="popup_card">
+                <p>Contact popup</p>
+                <div tc-popup-close="contact">Close</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCORDION -->
+    <section class="section_accordion">
+      <div class="padding-global">
+        <div class="padding-section-large">
+          <div class="container-large">
+            <h2>Accordion</h2>
+            <div tc-accordion="group" tc-accordion-single tc-accordion-initial="1">
+              <div tc-accordion="item">
+                <div tc-accordion="trigger">Question 1</div>
+                <div tc-accordion="content">
+                  <div class="answer">Answer 1</div>
+                </div>
+              </div>
+              <div tc-accordion="item">
+                <div tc-accordion="trigger"><span>Question 2 (nested text)</span></div>
+                <div tc-accordion="content">
+                  <div class="answer">Answer 2</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="section_marquee">
+      <div class="padding-global">
+        <div class="padding-section-large">
+          <div class="container-large">
+            <h2>Marquee</h2>
+            <div tc-marquee tc-marquee-direction="left" tc-marquee-speed="60" tc-marquee-draggable tc-marquee-pause>
+              <div class="marquee_list">
+                <div class="marquee_box is-1">1</div>
+                <div class="marquee_box is-2">2</div>
+                <div class="marquee_box is-3">3</div>
+                <div class="marquee_box is-4">4</div>
+                <div class="marquee_box is-5">5</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- COUNTER -->
+    <section class="section_counter">
+      <div class="padding-global">
+        <div class="padding-section-large">
+          <div class="container-large">
+            <h2>Counter</h2>
+            <div class="counter_row">
+              <div class="counter_item">
+                <span tc-odo="count">1200</span>+
+                <p>count, no separator</p>
+              </div>
+              <div class="counter_item">
+                <span tc-odo="slide" tc-odo-separator="," tc-odo-duration="0.4">1200</span>+
+                <p>slide, comma separator</p>
+              </div>
+              <div class="counter_item">
+                <span tc-odo="roll">1200</span>+
+                <p>roll, no separator</p>
+              </div>
+              <div class="counter_item">
+                <span tc-odo="roll" tc-odo-separator=",">1200</span>+
+                <p>roll, comma separator</p>
+              </div>
+              <div class="counter_item">
+                <span tc-odo="roll" tc-odo-start="50" tc-odo-duration="1.5">98.5</span>%
+                <p>roll with decimals</p>
+              </div>
+              <div class="counter_item">
+                <span tc-odo="roll" tc-odo-start="10" tc-odo-delay="0.5">90</span>
+                <p>roll from 10, with delay</p>
+              </div>
+              <div class="counter_item">
+                <span tc-odo="count" tc-odo-separator=" ">2500000</span>
+                <p>count, space separator</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- TABS -->
+<section class="section_tabs">
+  <div class="padding-global">
+    <div class="padding-section-large">
+      <div class="container-large">
+        <h2>Tabs</h2>
+
+        <!-- 1. BASIC: no autoplay, no progress -->
+        <h3>1. Basic (click only)</h3>
+        <div class="tabs_wrap" tc-tabs>
+          <div class="tabs_menu">
+            <div class="tabs_link" tc-tab-link>Tab 1</div>
+            <div class="tabs_link" tc-tab-link>Tab 2</div>
+            <div class="tabs_link" tc-tab-link>Tab 3</div>
+          </div>
+          <div class="tabs_content">
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-1">Pane 1</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-2">Pane 2</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-3">Pane 3</div></div>
+          </div>
+        </div>
+
+        <!-- 2. AUTOPLAY + PAUSE ON HOVER + PROGRESS -->
+        <h3>2. Autoplay 4s, pause on hover, progress bar</h3>
+        <div class="tabs_wrap" tc-tabs tc-tabs-autoplay="4" tc-tabs-pause>
+          <div class="tabs_menu">
+            <div class="tabs_link" tc-tab-link>Tab 1<div class="tabs_progress" tc-tab-progress></div></div>
+            <div class="tabs_link" tc-tab-link>Tab 2<div class="tabs_progress" tc-tab-progress></div></div>
+            <div class="tabs_link" tc-tab-link>Tab 3<div class="tabs_progress" tc-tab-progress></div></div>
+            <div class="tabs_link" tc-tab-link>Tab 4<div class="tabs_progress" tc-tab-progress></div></div>
+          </div>
+          <div class="tabs_content">
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-1">Pane 1</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-2">Pane 2</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-3">Pane 3</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-4">Pane 4</div></div>
+          </div>
+        </div>
+
+        <!-- 3. AUTOPLAY, NO PAUSE, STARTS ON TAB 2, BAR FILLS FROM THE RIGHT -->
+        <h3>3. Autoplay 3s, no pause, starts on tab 2, bar from the right</h3>
+        <div class="tabs_wrap" tc-tabs tc-tabs-autoplay="3" tc-tabs-initial="2">
+          <div class="tabs_menu">
+            <div class="tabs_link" tc-tab-link>Tab 1<div class="tabs_progress is-right" tc-tab-progress></div></div>
+            <div class="tabs_link" tc-tab-link>Tab 2<div class="tabs_progress is-right" tc-tab-progress></div></div>
+            <div class="tabs_link" tc-tab-link>Tab 3<div class="tabs_progress is-right" tc-tab-progress></div></div>
+          </div>
+          <div class="tabs_content">
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-1">Pane 1</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-2">Pane 2</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-3">Pane 3</div></div>
+          </div>
+        </div>
+
+        <!-- 4. VERTICAL LAYOUT, BACKGROUND FILL, NESTED WRAPPERS -->
+        <h3>4. Vertical menu, 5s, background fills up, links in nested wrappers</h3>
+        <div class="tabs_wrap is-vertical" tc-tabs tc-tabs-autoplay="5" tc-tabs-pause>
+          <div class="tabs_menu is-vertical">
+            <div class="tabs_link-wrap">
+              <div class="tabs_link" tc-tab-link>
+                <div class="tabs_fill" tc-tab-progress></div>
+                <span class="tabs_label">Tab 1</span>
+              </div>
+            </div>
+            <div class="tabs_link-wrap">
+              <div class="tabs_link" tc-tab-link>
+                <div class="tabs_fill" tc-tab-progress></div>
+                <span class="tabs_label">Tab 2</span>
+              </div>
+            </div>
+            <div class="tabs_link-wrap">
+              <div class="tabs_link" tc-tab-link>
+                <div class="tabs_fill" tc-tab-progress></div>
+                <span class="tabs_label">Tab 3</span>
+              </div>
+            </div>
+            <div class="tabs_link-wrap">
+              <div class="tabs_link" tc-tab-link>
+                <div class="tabs_fill" tc-tab-progress></div>
+                <span class="tabs_label">Tab 4</span>
+              </div>
+            </div>
+          </div>
+          <div class="tabs_content">
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-1">Pane 1</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-2">Pane 2</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-3">Pane 3</div></div>
+            <div class="tabs_pane" tc-tab-pane><div class="tabs_box is-4">Pane 4</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- READ TIME: BLOG POST PAGE -->
+<section class="section_readtime">
+  <div class="padding-global">
+    <div class="padding-section-large">
+      <div class="container-large">
+        <h2>Read time: blog post</h2>
+        <p class="readtime_note">One target and one source on the page. The figure caption has <code>tc-readtime-ignore</code> and the code embed is skipped automatically. Images add 12 seconds each (<code>tc-readtime-image-seconds="12"</code>).</p>
+
+        <article class="blog_post" tc-readtime-image-seconds="12">
+          <div class="blog_post-header">
+            <span class="blog_tag">Performance</span>
+            <h1 class="blog_post-title">How to keep a Webflow site fast as it grows</h1>
+            <p class="blog_meta">By Thunderclap <span class="blog_dot">·</span> <span tc-readtime-target tc-readtime-format="{n} min read">5 min read</span></p>
+          </div>
+
+          <div class="blog_rich-text" tc-readtime-source>
+              <p>Most Webflow sites start fast and slowly get heavier. A plugin here, a tracking script there, and a year later the homepage takes four seconds to show anything useful. The good news is that almost all of that weight is easy to find once you know where to look.</p>
+              <p>Start with images, because they are nearly always the biggest files on the page. Upload them at the size they are actually shown, not straight from the camera or the design file. Webflow will create responsive versions for you, but only from what you give it, so a six thousand pixel hero image still costs you on every visit.</p>
+            <h2>Fonts and scripts</h2>
+              <p>Next, look at fonts. Every weight and style is its own download. A site that loads regular, medium, semibold and bold in two families is fetching eight files before the text settles. Pick the two or three weights the design really uses and drop the rest from the project settings.</p>
+              <p>Then go through your custom code. Open site settings and every page's custom code panel, and list each script you find. For each one, ask who added it, what it does and whether anyone still looks at the data it collects. Old chat widgets, heatmap tools and abandoned A/B tests are the usual suspects.</p>
+            <figure>
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 7'%3E%3Crect width='16' height='7' fill='%2329335c'/%3E%3C/svg%3E" alt="Example chart" />
+              <figcaption tc-readtime-ignore>Figure 1: this caption is not counted towards the reading time.</figcaption>
+            </figure>
+            <h2>Motion and measuring</h2>
+              <p>Interactions deserve a look too. Scroll animations on dozens of elements are cheap on a new laptop but noticeably janky on a mid-range phone. Keep motion for the moments that matter, and make sure the page still makes sense for visitors who have turned on reduced motion.</p>
+              <p>Finally, measure. Run the page through PageSpeed Insights before and after each change, and test on a real phone over a normal mobile connection. Numbers from your office Wi-Fi will always look better than what your visitors actually see.</p>
+              <p>A useful habit is to keep a short performance note for every client site: the scripts that are installed, why they are there and who asked for them. When a new request comes in, the note makes it obvious whether a tool is already covering the need, and it gives you an easy way to have the conversation about removing something.</p>
+              <p>It also helps to agree a budget with the client early on. Something as simple as 'the homepage should load its main content in under two and a half seconds on a mid-range phone' gives everyone a shared target, and turns every new embed into a trade-off rather than a free addition.</p>
+              <p>CMS collections can quietly grow into a problem as well. A blog listing page that renders a hundred items, each with a large thumbnail, will be slow no matter how well the rest of the site is built. Paginate the list, limit the number of items shown, and make sure thumbnails use a small image field rather than the full article cover.</p>
+              <p>Third-party embeds such as maps, videos and social feeds are another common cost. Load them only when they are needed: show a static preview image with a play button, and swap in the real embed when the visitor clicks. The page looks the same, but the heavy code only arrives for people who actually use it.</p>
+            <script>/* a code embed inside rich text: its contents are never counted */ var notCounted = "lorem ipsum dolor sit amet";</script>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- READ TIME: BLOG LIST (CMS collection list) -->
+<section class="section_blog-list">
+  <div class="padding-global">
+    <div class="padding-section-large">
+      <div class="container-large">
+        <h2>Read time: blog list</h2>
+        <p class="readtime_note">A CMS collection list. Each card has its own hidden source, and each target uses the source in its own card. The share buttons share each card's post, not the page.</p>
+        <div class="blog_list" role="list" tc-readtime-wpm="200">
+          <div class="blog_item" role="listitem">
+            <div class="blog_thumb is-1"></div>
+            <div class="blog_item-content">
+              <span class="blog_tag">Design</span>
+              <h3 class="blog_item-title">Five quick wins for a cleaner navbar</h3>
+              <p class="blog_meta"><span tc-readtime-target>0</span> min read</p>
+              <div class="blog_item-share" tc-share-url="/blog/navbar-quick-wins" tc-share-title="Five quick wins for a cleaner navbar">
+                <a tc-share="linkedin" class="share_icon">in</a>
+                <a tc-share="x" class="share_icon">X</a>
+                <div tc-share="copy" class="share_icon"><span tc-copy-label>Copy link</span></div>
+              </div>
+              <!-- in Webflow: a rich text element bound to the post body, set to display none -->
+              <div class="blog_hidden-body" tc-readtime-source>
+              <p>Most Webflow sites start fast and slowly get heavier. A plugin here, a tracking script there, and a year later the homepage takes four seconds to show anything useful. The good news is that almost all of that weight is easy to find once you know where to look.</p>
+              <p>Start with images, because they are nearly always the biggest files on the page. Upload them at the size they are actually shown, not straight from the camera or the design file. Webflow will create responsive versions for you, but only from what you give it, so a six thousand pixel hero image still costs you on every visit.</p>
+              </div>
+            </div>
+          </div>
+          <div class="blog_item" role="listitem">
+            <div class="blog_thumb is-2"></div>
+            <div class="blog_item-content">
+              <span class="blog_tag">Performance</span>
+              <h3 class="blog_item-title">How to keep a Webflow site fast as it grows</h3>
+              <p class="blog_meta"><span tc-readtime-target>0</span> min read</p>
+              <div class="blog_item-share" tc-share-url="/blog/keep-webflow-fast" tc-share-title="How to keep a Webflow site fast as it grows">
+                <a tc-share="linkedin" class="share_icon">in</a>
+                <a tc-share="x" class="share_icon">X</a>
+                <div tc-share="copy" class="share_icon"><span tc-copy-label>Copy link</span></div>
+              </div>
+              <!-- in Webflow: a rich text element bound to the post body, set to display none -->
+              <div class="blog_hidden-body" tc-readtime-source>
+              <p>Most Webflow sites start fast and slowly get heavier. A plugin here, a tracking script there, and a year later the homepage takes four seconds to show anything useful. The good news is that almost all of that weight is easy to find once you know where to look.</p>
+              <p>Start with images, because they are nearly always the biggest files on the page. Upload them at the size they are actually shown, not straight from the camera or the design file. Webflow will create responsive versions for you, but only from what you give it, so a six thousand pixel hero image still costs you on every visit.</p>
+              <p>Next, look at fonts. Every weight and style is its own download. A site that loads regular, medium, semibold and bold in two families is fetching eight files before the text settles. Pick the two or three weights the design really uses and drop the rest from the project settings.</p>
+              <p>Then go through your custom code. Open site settings and every page's custom code panel, and list each script you find. For each one, ask who added it, what it does and whether anyone still looks at the data it collects. Old chat widgets, heatmap tools and abandoned A/B tests are the usual suspects.</p>
+              <p>Interactions deserve a look too. Scroll animations on dozens of elements are cheap on a new laptop but noticeably janky on a mid-range phone. Keep motion for the moments that matter, and make sure the page still makes sense for visitors who have turned on reduced motion.</p>
+              <p>Finally, measure. Run the page through PageSpeed Insights before and after each change, and test on a real phone over a normal mobile connection. Numbers from your office Wi-Fi will always look better than what your visitors actually see.</p>
+              <p>A useful habit is to keep a short performance note for every client site: the scripts that are installed, why they are there and who asked for them. When a new request comes in, the note makes it obvious whether a tool is already covering the need, and it gives you an easy way to have the conversation about removing something.</p>
+              <p>It also helps to agree a budget with the client early on. Something as simple as 'the homepage should load its main content in under two and a half seconds on a mid-range phone' gives everyone a shared target, and turns every new embed into a trade-off rather than a free addition.</p>
+              <p>CMS collections can quietly grow into a problem as well. A blog listing page that renders a hundred items, each with a large thumbnail, will be slow no matter how well the rest of the site is built. Paginate the list, limit the number of items shown, and make sure thumbnails use a small image field rather than the full article cover.</p>
+              <p>Third-party embeds such as maps, videos and social feeds are another common cost. Load them only when they are needed: show a static preview image with a play button, and swap in the real embed when the visitor clicks. The page looks the same, but the heavy code only arrives for people who actually use it.</p>
+              </div>
+            </div>
+          </div>
+          <div class="blog_item" role="listitem">
+            <div class="blog_thumb is-3"></div>
+            <div class="blog_item-content">
+              <span class="blog_tag">Guides</span>
+              <h3 class="blog_item-title">The complete guide to Webflow CMS structure</h3>
+              <p class="blog_meta"><span tc-readtime-target>0</span> min read</p>
+              <div class="blog_item-share" tc-share-url="/blog/cms-structure-guide" tc-share-title="The complete guide to Webflow CMS structure">
+                <a tc-share="linkedin" class="share_icon">in</a>
+                <a tc-share="x" class="share_icon">X</a>
+                <div tc-share="copy" class="share_icon"><span tc-copy-label>Copy link</span></div>
+              </div>
+              <!-- in Webflow: a rich text element bound to the post body, set to display none -->
+              <div class="blog_hidden-body" tc-readtime-source>
+              <p>Most Webflow sites start fast and slowly get heavier. A plugin here, a tracking script there, and a year later the homepage takes four seconds to show anything useful. The good news is that almost all of that weight is easy to find once you know where to look.</p>
+              <p>Start with images, because they are nearly always the biggest files on the page. Upload them at the size they are actually shown, not straight from the camera or the design file. Webflow will create responsive versions for you, but only from what you give it, so a six thousand pixel hero image still costs you on every visit.</p>
+              <p>Next, look at fonts. Every weight and style is its own download. A site that loads regular, medium, semibold and bold in two families is fetching eight files before the text settles. Pick the two or three weights the design really uses and drop the rest from the project settings.</p>
+              <p>Then go through your custom code. Open site settings and every page's custom code panel, and list each script you find. For each one, ask who added it, what it does and whether anyone still looks at the data it collects. Old chat widgets, heatmap tools and abandoned A/B tests are the usual suspects.</p>
+              <p>Interactions deserve a look too. Scroll animations on dozens of elements are cheap on a new laptop but noticeably janky on a mid-range phone. Keep motion for the moments that matter, and make sure the page still makes sense for visitors who have turned on reduced motion.</p>
+              <p>Finally, measure. Run the page through PageSpeed Insights before and after each change, and test on a real phone over a normal mobile connection. Numbers from your office Wi-Fi will always look better than what your visitors actually see.</p>
+              <p>A useful habit is to keep a short performance note for every client site: the scripts that are installed, why they are there and who asked for them. When a new request comes in, the note makes it obvious whether a tool is already covering the need, and it gives you an easy way to have the conversation about removing something.</p>
+              <p>It also helps to agree a budget with the client early on. Something as simple as 'the homepage should load its main content in under two and a half seconds on a mid-range phone' gives everyone a shared target, and turns every new embed into a trade-off rather than a free addition.</p>
+              <p>CMS collections can quietly grow into a problem as well. A blog listing page that renders a hundred items, each with a large thumbnail, will be slow no matter how well the rest of the site is built. Paginate the list, limit the number of items shown, and make sure thumbnails use a small image field rather than the full article cover.</p>
+              <p>Third-party embeds such as maps, videos and social feeds are another common cost. Load them only when they are needed: show a static preview image with a play button, and swap in the real embed when the visitor clicks. The page looks the same, but the heavy code only arrives for people who actually use it.</p>
+              <p>Most Webflow sites start fast and slowly get heavier. A plugin here, a tracking script there, and a year later the homepage takes four seconds to show anything useful. The good news is that almost all of that weight is easy to find once you know where to look.</p>
+              <p>Start with images, because they are nearly always the biggest files on the page. Upload them at the size they are actually shown, not straight from the camera or the design file. Webflow will create responsive versions for you, but only from what you give it, so a six thousand pixel hero image still costs you on every visit.</p>
+              <p>Next, look at fonts. Every weight and style is its own download. A site that loads regular, medium, semibold and bold in two families is fetching eight files before the text settles. Pick the two or three weights the design really uses and drop the rest from the project settings.</p>
+              <p>Then go through your custom code. Open site settings and every page's custom code panel, and list each script you find. For each one, ask who added it, what it does and whether anyone still looks at the data it collects. Old chat widgets, heatmap tools and abandoned A/B tests are the usual suspects.</p>
+              <p>Interactions deserve a look too. Scroll animations on dozens of elements are cheap on a new laptop but noticeably janky on a mid-range phone. Keep motion for the moments that matter, and make sure the page still makes sense for visitors who have turned on reduced motion.</p>
+              <p>Finally, measure. Run the page through PageSpeed Insights before and after each change, and test on a real phone over a normal mobile connection. Numbers from your office Wi-Fi will always look better than what your visitors actually see.</p>
+              <p>A useful habit is to keep a short performance note for every client site: the scripts that are installed, why they are there and who asked for them. When a new request comes in, the note makes it obvious whether a tool is already covering the need, and it gives you an easy way to have the conversation about removing something.</p>
+              <p>It also helps to agree a budget with the client early on. Something as simple as 'the homepage should load its main content in under two and a half seconds on a mid-range phone' gives everyone a shared target, and turns every new embed into a trade-off rather than a free addition.</p>
+              <p>CMS collections can quietly grow into a problem as well. A blog listing page that renders a hundred items, each with a large thumbnail, will be slow no matter how well the rest of the site is built. Paginate the list, limit the number of items shown, and make sure thumbnails use a small image field rather than the full article cover.</p>
+              <p>Third-party embeds such as maps, videos and social feeds are another common cost. Load them only when they are needed: show a static preview image with a play button, and swap in the real embed when the visitor clicks. The page looks the same, but the heavy code only arrives for people who actually use it.</p>
+              <p>Most Webflow sites start fast and slowly get heavier. A plugin here, a tracking script there, and a year later the homepage takes four seconds to show anything useful. The good news is that almost all of that weight is easy to find once you know where to look.</p>
+              <p>Start with images, because they are nearly always the biggest files on the page. Upload them at the size they are actually shown, not straight from the camera or the design file. Webflow will create responsive versions for you, but only from what you give it, so a six thousand pixel hero image still costs you on every visit.</p>
+              <p>Next, look at fonts. Every weight and style is its own download. A site that loads regular, medium, semibold and bold in two families is fetching eight files before the text settles. Pick the two or three weights the design really uses and drop the rest from the project settings.</p>
+              <p>Then go through your custom code. Open site settings and every page's custom code panel, and list each script you find. For each one, ask who added it, what it does and whether anyone still looks at the data it collects. Old chat widgets, heatmap tools and abandoned A/B tests are the usual suspects.</p>
+              <p>Interactions deserve a look too. Scroll animations on dozens of elements are cheap on a new laptop but noticeably janky on a mid-range phone. Keep motion for the moments that matter, and make sure the page still makes sense for visitors who have turned on reduced motion.</p>
+              <p>Finally, measure. Run the page through PageSpeed Insights before and after each change, and test on a real phone over a normal mobile connection. Numbers from your office Wi-Fi will always look better than what your visitors actually see.</p>
+              <p>A useful habit is to keep a short performance note for every client site: the scripts that are installed, why they are there and who asked for them. When a new request comes in, the note makes it obvious whether a tool is already covering the need, and it gives you an easy way to have the conversation about removing something.</p>
+              <p>It also helps to agree a budget with the client early on. Something as simple as 'the homepage should load its main content in under two and a half seconds on a mid-range phone' gives everyone a shared target, and turns every new embed into a trade-off rather than a free addition.</p>
+              <p>CMS collections can quietly grow into a problem as well. A blog listing page that renders a hundred items, each with a large thumbnail, will be slow no matter how well the rest of the site is built. Paginate the list, limit the number of items shown, and make sure thumbnails use a small image field rather than the full article cover.</p>
+              <p>Third-party embeds such as maps, videos and social feeds are another common cost. Load them only when they are needed: show a static preview image with a play button, and swap in the real embed when the visitor clicks. The page looks the same, but the heavy code only arrives for people who actually use it.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="demo_button" id="add-card" type="button">Add a card (like CMS load more), then refresh</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- COPY -->
+<section class="section_copy">
+  <div class="padding-global">
+    <div class="padding-section-large">
+      <div class="container-large">
+        <h2>Copy to clipboard</h2>
+        <div class="copy_row">
+          <button class="demo_button" tc-copy="url">Copy page link</button>
+          <button class="demo_button" tc-copy tc-copy-text="SAVE20" tc-copy-success="Code copied">Copy code SAVE20</button>
+          <div class="coupon">
+            <span class="coupon_code" tc-copy-source="coupon">WELCOME-10</span>
+            <div class="demo_button" tc-copy="coupon">
+              <span class="copy_icon" aria-hidden="true">⧉</span>
+              <span tc-copy-label>Copy</span>
+            </div>
+          </div>
+          <div class="copy_field">
+            <input type="text" value="https://thethunderclap.com/invite/abc123" tc-copy-source="invite" aria-label="Invite link" />
+            <button class="demo_button" tc-copy="invite" tc-copy-duration="3">Copy invite</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section class="section_share">
+  <div class="padding-global">
+    <div class="padding-section-large">
+      <div class="container-large">
+        <h2>Social share</h2>
+        <h3>1. This page (reads the canonical link, og:title and meta description)</h3>
+        <div class="share_row">
+          <a class="demo_button" tc-share="linkedin">LinkedIn</a>
+          <a class="demo_button" tc-share="x">X</a>
+          <a class="demo_button" tc-share="facebook">Facebook</a>
+          <a class="demo_button" tc-share="whatsapp">WhatsApp</a>
+          <a class="demo_button" tc-share="email">Email</a>
+          <div class="demo_button" tc-share="native">Share…</div>
+          <div class="demo_button" tc-share="copy"><span tc-copy-label>Copy link</span></div>
+        </div>
+        <h3>2. Icon-only buttons with UTM tags (gets aria-labels automatically)</h3>
+        <div class="share_row" tc-share-utm="blog-launch">
+          <a class="share_icon" tc-share="linkedin"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/></svg></a>
+          <a class="share_icon" tc-share="reddit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" fill="currentColor"/></svg></a>
+          <a class="share_icon" tc-share="bluesky"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2 22 22H2z" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- BEFORE / AFTER -->
+<section class="section_compare">
+  <div class="padding-global">
+    <div class="padding-section-large">
+      <div class="container-large">
+        <h2>Before / after</h2>
+
+        <h3>1. Drag, with a designed handle</h3>
+        <div class="compare_wrap" tc-compare>
+          <div class="compare_layer is-before"><span class="compare_label">Before</span></div>
+          <div class="compare_layer is-after" tc-compare-after><span class="compare_label is-right">After</span></div>
+          <div class="compare_handle" tc-compare-handle>
+            <div class="compare_line"></div>
+            <div class="compare_knob">↔</div>
+          </div>
+        </div>
+
+        <h3>2. Vertical, starts at 30%, instant</h3>
+        <div class="compare_wrap is-vertical" tc-compare tc-compare-direction="vertical" tc-compare-start="30" tc-compare-smooth="1">
+          <div class="compare_layer is-before"><span class="compare_label">Before</span></div>
+          <div class="compare_layer is-after" tc-compare-after><span class="compare_label is-bottom">After</span></div>
+          <div class="compare_handle is-vertical" tc-compare-handle>
+            <div class="compare_line"></div>
+            <div class="compare_knob">↕</div>
+          </div>
+        </div>
+
+        <h3>3. Hover to compare, extra floaty</h3>
+        <div class="compare_wrap" tc-compare tc-compare-hover tc-compare-smooth="0.08">
+          <div class="compare_layer is-before"><span class="compare_label">Before</span></div>
+          <div class="compare_layer is-after" tc-compare-after><span class="compare_label is-right">After</span></div>
+          <div class="compare_handle" tc-compare-handle>
+            <div class="compare_line"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </div>
+
+<!-- YEAR -->
+<footer class="footer">
+  <div class="padding-global">
+    <div class="container-large footer_inner">
+      <p>© <span tc-year>2024</span> Thunderclap. All rights reserved.</p>
+      <p>Since <span tc-year tc-year-start="2019">2019</span></p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+    // demo only: simulates CMS load more, then asks read time to recount
+    document.getElementById('add-card').addEventListener('click', () => {
+      const list = document.querySelector('.blog_list');
+      const card = list.firstElementChild.cloneNode(true);
+      card.querySelector('.blog_item-title').textContent = 'A card added after page load';
+      card.querySelector('[tc-readtime-source]').innerHTML += card.querySelector('[tc-readtime-source]').innerHTML.repeat(8);
+      card.querySelector('[tc-readtime-target]').textContent = '0';
+      list.appendChild(card);
+      window.tcReadtime.refresh();
+    });
+  </script>
+
+  <script type="module" src="/scripts/main.js"></script>
+</body>
+
+</html>
